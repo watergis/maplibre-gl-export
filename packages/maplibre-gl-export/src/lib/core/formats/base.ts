@@ -1,6 +1,7 @@
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import type { Map as MapboxMap } from 'mapbox-gl';
 import type { FormatType } from '../../interfaces';
+import { overrideAttributionText, readAttributionText } from '../attribution';
 import type { GeoCorners } from '../geopdf';
 import type { MapGeneratorConfig } from '../map-generator-base';
 import { AttributionOverlay, NorthIconOverlay, ScalebarOverlay } from '../overlays';
@@ -163,9 +164,13 @@ export abstract class BaseFormat {
 	 * were drawn in, so new ones are created for the canvas and for the vector SVG.
 	 */
 	protected createOverlays() {
+		const text = this.options.attributionOptions.text;
+		// the control is drawn as it is, so the text given by the user is written into it
+		if (text !== undefined) overrideAttributionText(this.map, this.options.cssPrefix, text);
 		const attribution = new AttributionOverlay(
 			this.options.attributionOptions,
-			this.getControlElement(this.attributionClassName)
+			// an empty text hides the attribution, instead of drawing its empty box
+			text?.trim() === '' ? undefined : this.getControlElement(this.attributionClassName)
 		);
 		const scalebar = new ScalebarOverlay(
 			this.options.scalebarOptions,
@@ -231,30 +236,14 @@ export abstract class BaseFormat {
 	}
 
 	/**
-	 * Read the attribution of the map as plain text, as it is shown on the map.
-	 * The sources of the style are used when the attribution control is hidden.
+	 * Read the attribution of the map as plain text, as it is drawn on the map. The text given in
+	 * `attributionOptions.text` replaces the one of the attribution control, and the sources of
+	 * the style are used when the attribution control is hidden.
 	 */
 	private getAttributionText() {
-		const element = this.map
-			.getContainer()
-			.getElementsByClassName(`${this.attributionClassName}-inner`)
-			.item(0);
-		const fromElement = (() => {
-			if (!element) return undefined;
-			const clone = element.cloneNode(true) as HTMLElement;
-			// Mapbox appends a link to its map feedback page, which is no attribution
-			clone.querySelectorAll(`.mapbox-improve-map`).forEach((link) => link.remove());
-			return clone.textContent;
-		})();
-		const text =
-			fromElement ??
-			Object.values(this.map.getStyle()?.sources ?? {})
-				.map((source) => (source as { attribution?: string }).attribution)
-				.filter((attribution): attribution is string => !!attribution)
-				.map((html) => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? '')
-				.filter((attribution, i, all) => attribution && all.indexOf(attribution) === i)
-				.join(' | ');
-		return text.replace(/\s+/g, ' ').trim() || undefined;
+		const text = this.options.attributionOptions.text;
+		if (text !== undefined) return text.replace(/\s+/g, ' ').trim() || undefined;
+		return readAttributionText(this.map, this.options.cssPrefix);
 	}
 
 	/** Promisified `HTMLCanvasElement.toBlob` of the composed canvas */

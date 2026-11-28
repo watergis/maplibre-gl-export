@@ -29,6 +29,8 @@ const translation: Translation = {
 	IconColor: '色',
 	IconSize: 'サイズ',
 	InvalidSvg: 'SVGファイルとして読み込めませんでした。',
+	Attribution: '出典表示',
+	AttributionText: '出典表示のテキスト',
 	ExportAsVector: 'ベクターとして出力',
 	ExportLabelsAsVector: 'ラベルをベクターとして出力',
 	Custom: 'カスタム',

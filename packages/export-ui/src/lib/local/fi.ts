@@ -29,6 +29,8 @@ const translation: Translation = {
 	IconColor: 'Väri',
 	IconSize: 'Koko',
 	InvalidSvg: 'Tiedosto ei ole kelvollinen SVG.',
+	Attribution: 'Lähdemaininta',
+	AttributionText: 'Lähdemaininnan teksti',
 	ExportAsVector: 'Vie vektorina',
 	ExportLabelsAsVector: 'Vie nimiöt vektorina',
 	Custom: 'Mukautettu',

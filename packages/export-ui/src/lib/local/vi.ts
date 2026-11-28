@@ -29,6 +29,8 @@ const translation: Translation = {
 	IconColor: 'Màu',
 	IconSize: 'Kích thước',
 	InvalidSvg: 'Tệp không phải là SVG hợp lệ.',
+	Attribution: 'Ghi công',
+	AttributionText: 'Nội dung ghi công',
 	ExportAsVector: 'Xuất dạng vector',
 	ExportLabelsAsVector: 'Xuất nhãn dạng vector',
 	Custom: 'Tùy chỉnh',

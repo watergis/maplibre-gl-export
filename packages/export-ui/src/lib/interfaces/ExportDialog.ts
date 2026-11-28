@@ -24,6 +24,10 @@ export interface ExportDialogState {
 	northIconColor: string;
 	/** width of the north icon as a fraction of the page width */
 	northIconSizeFraction: number;
+	/** whether the attribution is drawn on the map */
+	attribution: boolean;
+	/** plain text of the attribution, initially the attribution the map shows */
+	attributionText: string;
 	vector: boolean;
 	vectorLabels: boolean;
 	/** file name without extension */
@@ -44,6 +48,10 @@ export interface ExportSettings {
 	northIconImage: string;
 	/** width of the north icon as a fraction of the page width */
 	northIconSizeFraction: number;
+	/** whether the attribution is drawn on the map */
+	attribution: boolean;
+	/** plain text of the attribution, as edited in the dialog */
+	attributionText: string;
 	vector: boolean;
 	vectorLabels: boolean;
 	/** camera of the exported map, as chosen in the preview */

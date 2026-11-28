@@ -31,6 +31,8 @@ const translation: Translation = {
 	IconColor: 'Цвет',
 	IconSize: 'Размер',
 	InvalidSvg: 'Файл не является корректным SVG.',
+	Attribution: 'Атрибуция',
+	AttributionText: 'Текст атрибуции',
 	ExportAsVector: 'Экспортировать как вектор',
 	ExportLabelsAsVector: 'Экспортировать подписи как вектор',
 	Custom: 'Пользовательский',

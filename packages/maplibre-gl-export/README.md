@@ -39,6 +39,17 @@ is set with `northIconOptions.image`, and its size (a fraction of the page width
 map.addControl(new MaplibreExportControl({ northIconOptions: { image: '<svg ...>...</svg>', imageSizeFraction: 0.08 } }));
 ```
 
+## Attribution
+
+The attribution is drawn under the **Attribution** switch of the export dialog, which is on by
+default. Its text starts as the attribution the map shows, and can be shortened or replaced in the text box below
+the switch before saving. Set `attributionOptions.visibility: 'none'` to turn the switch off at first,
+and `attributionOptions.text` to start from your own plain text:
+
+```ts
+map.addControl(new MaplibreExportControl({ attributionOptions: { text: '© OpenStreetMap contributors' } }));
+```
+
 ## Vector export (experimental)
 
 By default `svg` and `pdf` wrap an image of the map. Turn on **Export as vector** in the export dialog,
