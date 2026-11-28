@@ -1,0 +1,5 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "maplibre-gl-export",
+	"compatibility_date": "2026-11-29"
+}
