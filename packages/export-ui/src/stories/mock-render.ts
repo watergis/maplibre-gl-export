@@ -51,6 +51,10 @@ export const mockRenderPreview =
 			const size = width * settings.northIconSizeFraction;
 			context.drawImage(image, width - size - unit, unit, size, size);
 		}
+		if (settings.attribution && settings.attributionText) {
+			context.textAlign = 'right';
+			context.fillText(settings.attributionText, width - unit, height - unit, width / 2);
+		}
 		return canvas;
 	};
 

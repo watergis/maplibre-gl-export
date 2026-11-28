@@ -29,6 +29,8 @@ const translation: Translation = {
 	IconColor: '顏色',
 	IconSize: '大小',
 	InvalidSvg: '該檔案不是有效的 SVG。',
+	Attribution: '版權資訊',
+	AttributionText: '版權資訊文字',
 	ExportAsVector: '匯出為向量',
 	ExportLabelsAsVector: '將標註匯出為向量',
 	Custom: '自訂',

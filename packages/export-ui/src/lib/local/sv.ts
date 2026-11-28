@@ -31,6 +31,8 @@ const translation: Translation = {
 	IconColor: 'Färg',
 	IconSize: 'Storlek',
 	InvalidSvg: 'Filen är inte en giltig SVG.',
+	Attribution: 'Källhänvisning',
+	AttributionText: 'Text för källhänvisning',
 	ExportAsVector: 'Exportera som vektor',
 	ExportLabelsAsVector: 'Exportera etiketter som vektor',
 	Custom: 'Anpassad',

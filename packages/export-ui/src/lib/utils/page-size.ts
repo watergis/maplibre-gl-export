@@ -118,6 +118,8 @@ export const toExportSettings = (
 	northIcon: state.northIcon,
 	northIconImage: applyNorthIconColor(state.northIconImage, state.northIconColor),
 	northIconSizeFraction: state.northIconSizeFraction,
+	attribution: state.attribution,
+	attributionText: state.attributionText,
 	vector: isVectorFormat(state.format) && state.vector,
 	vectorLabels: state.vectorLabels,
 	view,

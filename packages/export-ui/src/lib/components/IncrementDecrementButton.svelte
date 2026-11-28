@@ -45,8 +45,10 @@
 		class="gl-export-zoom__button gl-export-zoom__reset"
 		aria-label={labels.reset}
 		title={labels.reset}
-		onclick={onreset}>{text}</button
+		onclick={onreset}
 	>
+		{text}
+	</button>
 	<button
 		type="button"
 		class="gl-export-zoom__button gl-export-zoom__in"

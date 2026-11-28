@@ -29,6 +29,8 @@ const translation: Translation = {
 	IconColor: 'Color del icono',
 	IconSize: 'Tamaño del icono',
 	InvalidSvg: 'El archivo no es un SVG válido.',
+	Attribution: 'Atribución',
+	AttributionText: 'Texto de la atribución',
 	ExportAsVector: 'Exportar como vector',
 	ExportLabelsAsVector: 'Exportar etiquetas como vector',
 	Custom: 'Personalizado',

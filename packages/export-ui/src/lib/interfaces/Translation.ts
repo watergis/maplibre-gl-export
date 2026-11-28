@@ -27,6 +27,8 @@ export type Translation = {
 	IconColor: string;
 	IconSize: string;
 	InvalidSvg: string;
+	Attribution: string;
+	AttributionText: string;
 	ExportAsVector: string;
 	ExportLabelsAsVector: string;
 	Custom: string;

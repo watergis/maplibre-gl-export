@@ -14,6 +14,7 @@ import {
 	type ExportSettings
 } from '@watergis/export-ui';
 import MapGenerator from './core/map-generator';
+import { htmlToText, joinAttributions, readAttributionText } from './core/attribution';
 import {
 	Format,
 	type ControlOptions,
@@ -56,6 +57,13 @@ export default class MaplibreExportControl implements IControl {
 
 	/** state of the dialog form, kept so that reopening the dialog restores it */
 	protected dialogState: ExportDialogState | undefined;
+
+	/**
+	 * Attribution of the map when the dialog was opened, the initial text of the attribution.
+	 * The attribution is drawn by the attribution control of the hidden map as long as the user
+	 * keeps this text.
+	 */
+	protected defaultAttributionText = '';
 
 	protected options: ControlOptions = {
 		PageSize: Size.A4 as SizeType,
@@ -138,11 +146,18 @@ export default class MaplibreExportControl implements IControl {
 		const map = this.map;
 		const translation = this.getTranslation();
 		const sizes = resolveAllowedSizes(this.options.AllowedSizes);
+		const previousAttributionText = this.defaultAttributionText;
+		this.defaultAttributionText = this.getDefaultAttributionText(map);
+		let state = this.dialogState ?? this.createDialogState(sizes);
+		// the sources of the map may have changed since the dialog was closed
+		if (this.dialogState && state.attributionText === previousAttributionText) {
+			state = { ...state, attributionText: this.defaultAttributionText };
+		}
 		this.dialog = new ExportDialog({
 			map,
 			translation,
 			sizes,
-			state: this.dialogState ?? this.createDialogState(sizes),
+			state,
 			renderPreview: (settings, dpi) => this.renderPreview(map, settings, dpi),
 			adjustArea: (view, pageSize) => new AreaAdjuster({ map, translation }).adjust(view, pageSize),
 			// nothing is saved when the application handles the image itself through `onExport`
@@ -155,6 +170,20 @@ export default class MaplibreExportControl implements IControl {
 			}
 		});
 		this.dialog.open();
+	}
+
+	/**
+	 * Attribution which is shown in the dialog until the user edits it: `attributionOptions.text`,
+	 * or the attribution shown by the map followed by `attributionOptions.customAttribution`.
+	 */
+	protected getDefaultAttributionText(map: MaplibreMap | MapboxMap) {
+		const options = this.options.attributionOptions ?? {};
+		if (options.text !== undefined) return options.text;
+		const custom = options.customAttribution;
+		return joinAttributions([
+			readAttributionText(map, this.MAPLIB_CSS_PREFIX),
+			...(Array.isArray(custom) ? custom : [custom]).map((html) => htmlToText(html ?? ''))
+		]);
 	}
 
 	/** Initial state of the dialog form, derived from the control options */
@@ -181,6 +210,8 @@ export default class MaplibreExportControl implements IControl {
 			northIconColor: northIcon.color,
 			northIconSizeFraction:
 				this.options.northIconOptions?.imageSizeFraction ?? DEFAULT_NORTH_ICON_SIZE_FRACTION,
+			attribution: this.options.attributionOptions?.visibility !== 'none',
+			attributionText: this.defaultAttributionText,
 			vector: this.options.svgVectorOptions?.enabled === true,
 			vectorLabels: this.options.svgVectorOptions?.labels === 'vector',
 			fileName: this.options.Filename ?? 'map'
@@ -205,7 +236,17 @@ export default class MaplibreExportControl implements IControl {
 			fileName: settings.fileName,
 			view: settings.view,
 			markerCirclePaint: this.options.markerCirclePaint,
-			attributionOptions: this.options.attributionOptions,
+			attributionOptions: {
+				...defaultAttributionOptions,
+				...this.options.attributionOptions,
+				visibility: settings.attribution ? 'visible' : 'none',
+				// the attribution control keeps its own text as long as the user has not edited it
+				text:
+					this.options.attributionOptions?.text === undefined &&
+					settings.attributionText === this.defaultAttributionText
+						? undefined
+						: settings.attributionText
+			},
 			scalebarOptions: {
 				...defaultScalebarOptions,
 				...this.options.scalebarOptions,

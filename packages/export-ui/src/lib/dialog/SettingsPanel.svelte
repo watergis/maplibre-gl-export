@@ -2,6 +2,7 @@
 <script lang="ts">
 	import {
 		Compass,
+		Copyright,
 		File,
 		FileImage,
 		FilePenLine,
@@ -314,6 +315,32 @@
 			/>
 		</Field>
 	</FieldGroup>
+	<Field
+		name="attribution"
+		icon={Copyright}
+		label={t.Attribution}
+		id={id('attribution')}
+		modifiers={['switch']}
+	>
+		<Switch
+			id={id('attribution')}
+			name="attribution"
+			bind:checked={formState.attribution}
+			onchange={() => onrenderchange?.()}
+		/>
+	</Field>
+	<FieldGroup name="attribution" hidden={!formState.attribution}>
+		<textarea
+			class="gl-export-dialog__attribution-text"
+			id={id('attribution-text')}
+			name="attribution-text"
+			aria-label={t.AttributionText}
+			rows="3"
+			spellcheck="false"
+			autocomplete="off"
+			bind:value={formState.attributionText}
+			oninput={() => onrenderchange?.()}></textarea>
+	</FieldGroup>
 
 	<Field name="fileName" icon={FilePenLine} label={t.FileName} id={id('file-name')}>
 		<InputGroup
@@ -338,6 +365,34 @@
 		padding: 20px;
 		overflow-y: auto;
 		border-left: 1px solid var(--gl-export-border);
+	}
+
+	.gl-export-dialog__attribution-text {
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		padding: 8px 10px;
+		resize: vertical;
+		border: 1px solid var(--gl-export-input);
+		border-radius: var(--gl-export-radius-sm);
+		background-color: var(--gl-export-input-background);
+		color: var(--gl-export-foreground);
+		font: inherit;
+		font-size: 13px;
+		line-height: 1.4;
+		transition:
+			border-color 0.15s,
+			box-shadow 0.15s;
+	}
+
+	.gl-export-dialog__attribution-text:hover {
+		border-color: var(--gl-export-muted-foreground);
+	}
+
+	.gl-export-dialog__attribution-text:focus {
+		border-color: var(--gl-export-primary);
+		outline: none;
+		box-shadow: 0 0 0 3px color-mix(in oklch, var(--gl-export-ring) 50%, transparent);
 	}
 
 	/* mobile: full screen, preview on top and settings below in one scrolling body */

@@ -23,6 +23,8 @@ export const defaultDialogState = (): ExportDialogState => ({
 	northIconImage: DEFAULT_NORTH_ICON,
 	northIconColor: DEFAULT_NORTH_ICON_COLOR,
 	northIconSizeFraction: DEFAULT_NORTH_ICON_SIZE_FRACTION,
+	attribution: true,
+	attributionText: '© OpenStreetMap contributors',
 	vector: false,
 	vectorLabels: false,
 	fileName: 'map'

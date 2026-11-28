@@ -29,6 +29,8 @@ const translation: Translation = {
 	IconColor: 'Color de la icona',
 	IconSize: 'Mida de la icona',
 	InvalidSvg: 'El fitxer no és un SVG vàlid.',
+	Attribution: 'Atribució',
+	AttributionText: "Text de l'atribució",
 	ExportAsVector: 'Exporta com a vector',
 	ExportLabelsAsVector: 'Exporta les etiquetes com a vector',
 	Custom: 'Personalitzat',

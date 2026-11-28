@@ -67,6 +67,7 @@
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-import": "^2.32.0",
 		"globals": "^17.7.0",
+		"happy-dom": "^21.0.4",
 		"lightningcss": "^1.33.0",
 		"mapbox-gl": "^3.26.0",
 		"maplibre-gl": "^6.0.0",

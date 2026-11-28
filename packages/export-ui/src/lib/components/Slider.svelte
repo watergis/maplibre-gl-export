@@ -64,8 +64,10 @@
 					onclick={() => {
 						select(i);
 						input.focus();
-					}}>{tick}</button
+					}}
 				>
+					{tick}
+				</button>
 			{/each}
 		</div>
 	{/if}

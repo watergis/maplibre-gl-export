@@ -11,4 +11,10 @@ export interface AttributionOptions extends AttributionControlOptions {
 	position?: ControlPosition;
 	/** Distance between the attribution and the edge of the map area at 96 DPI */
 	margin?: number;
+	/**
+	 * Plain text which replaces the attribution derived from the sources of the map (and
+	 * `customAttribution`). It is the initial text of the attribution in the export dialog,
+	 * where the user can edit it. When it is not set, the attribution shown by the map is used.
+	 */
+	text?: string;
 }
