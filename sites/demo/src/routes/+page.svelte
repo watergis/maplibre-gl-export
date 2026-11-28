@@ -290,8 +290,9 @@
 				<a
 					class="btn preset-filled-primary-500 btn-lg"
 					href="/maplibre{maplibreVersion === 'v5' ? '-v5' : ''}?language={selectedLanguage}"
-					>Open MapLibre GL JS {maplibreVersion === 'v6' ? 'v6' : 'v5'} DEMO</a
 				>
+					Open MapLibre GL JS {maplibreVersion === 'v6' ? 'v6' : 'v5'} DEMO
+				</a>
 			{:else}
 				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
@@ -503,8 +504,10 @@ ${
 				class="btn preset-outlined-surface-500"
 				href="https://github.com/watergis/maplibre-gl-export/tree/main/packages/{tabSet}-gl-export#options"
 				target="_blank"
-				rel="noreferrer">See implementation</a
+				rel="noreferrer"
 			>
+				See implementation
+			</a>
 		</div>
 	</div>
 	<hr />
