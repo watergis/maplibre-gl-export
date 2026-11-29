@@ -1,5 +1,6 @@
 ---
 '@watergis/maplibre-gl-export': minor
+'@watergis/mapbox-gl-export': minor
 ---
 
 feat: show/hide the attribution and edit its text in the export dialog
