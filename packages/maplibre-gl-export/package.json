@@ -75,7 +75,7 @@
 		"pmtiles": "^4.4.1",
 		"postcss": "^8.5.21",
 		"prettier": "^3.9.6",
-		"sass": "^1.101.6",
+		"sass": "^2.0.0",
 		"sass-loader": "^17.0.0",
 		"svelte": "^5.57.2",
 		"typescript": "^6.0.3",
