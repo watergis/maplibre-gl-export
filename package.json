@@ -31,6 +31,6 @@
   },
   "type": "module",
   "dependencies": {
-    "html-to-image": "^1.11.13"
+    "html-to-image": "^2.0.0"
   }
 }
